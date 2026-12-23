@@ -2258,11 +2258,8 @@
     <div class="stage">
       <div class="wrap stage-in">
         <div class="vid" id="video">
-          <video id="hero-video" playsinline preload="auto"
-            src="https://solvevare-videos.s3.us-east-2.amazonaws.com/2026-07-10+05-57-08.mp4"></video>
-          <button class="play" id="poster" type="button" data-cta="video_play"
-            aria-label="Play the walkthrough video"><span><i></i><span>Watch a client store get built<small>17-minute
-                  walkthrough</small></span></span></button>
+          <video id="hero-video" controls autoplay muted playsinline preload="auto"
+            src="assets/videos/onesystem_hero_1080p.mp4"></video>
         </div>
         <figure><img src="assets/images/photo-b.jpg"
             alt="An embroidery machine stitching a white logo onto a navy polo, with navy, white, maroon and gold thread">
@@ -2851,7 +2848,7 @@
 <script>
   /* ===== CONFIG: the only block developers need to edit ===== */
   var CONFIG = {
-    vslEmbedUrl: "https://solvevare-videos.s3.us-east-2.amazonaws.com/2026-07-10+05-57-08.mp4",       // Video URL from index.html
+    vslEmbedUrl: "assets/videos/onesystem_hero_1080p.mp4",       // Video URL from index.html
     bookingEmbedUrl: "https://calendly.com/solvevare/business-meeting?back=1&month=2026-10",   // Calendly inline booking URL
     openChat: function () { window.location.href = "https://solvevare.com/contact/"; },
     track: function (name) {
@@ -2869,24 +2866,17 @@
   }
 
   // Video
-  var posterBtn = document.getElementById("poster");
-  if (posterBtn) {
-    posterBtn.addEventListener("click", function () {
-      var videoTag = document.getElementById("hero-video");
-      if (videoTag) {
-        posterBtn.style.display = "none";
-        videoTag.controls = true;
-        videoTag.play();
-      } else {
-        var url = CONFIG.vslEmbedUrl || "https://solvevare-videos.s3.us-east-2.amazonaws.com/2026-07-10+05-57-08.mp4";
-        var v = document.getElementById("video");
-        var vt = document.createElement("video");
-        vt.src = url; vt.controls = true; vt.autoplay = true; vt.playsInline = true;
-        v.innerHTML = ""; v.appendChild(vt);
-      }
-    });
+  var heroVideo = document.getElementById("hero-video");
+  if (heroVideo) {
+    heroVideo.muted = true;
+    heroVideo.volume = 1;
+    var playPromise = heroVideo.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(function (error) {
+        console.warn("Video autoplay was blocked by the browser.", error);
+      });
+    }
   }
-
   // Booking: live embed if configured, otherwise a preview picker with the next 5 weekdays
   if (CONFIG.bookingEmbedUrl) {
     var b = document.getElementById("booking-embed"), f = document.createElement("iframe");
